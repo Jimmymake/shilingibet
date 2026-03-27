@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* @theme {
+  --color-secondary: rgb(25, 25, 57);
+  --color-primary: #f9ce36;
+  --color-background: rgb(9, 12, 29);
+  --color-textColor: rgb(151, 137, 205);
+} */
+ @theme {
+  --color-secondary: rgb(4, 26, 10);
+  --color-primary: #22c55e;
+  --color-background: rgb(3, 12, 6);
+  --color-textColor: rgb(167, 243, 208);
+}
+
+:root {
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+ background-color: var(--color-background);
+  color-scheme: light dark;
+  color: white;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Increase overall UI scale */
+html {
+  font-size: 100%;
+}
+
+/* Apply Nunito to all elements */
+*,
+*::before,
+*::after {
+  font-family: "Nunito", sans-serif;
+}
+
+/* Ant Design font overrides */
+.ant-btn,
+.ant-input,
+.ant-select,
+.ant-picker,
+.ant-modal,
+.ant-drawer,
+.ant-table,
+.ant-form,
+.ant-menu,
+.ant-dropdown,
+.ant-popover,
+.ant-tooltip,
+.ant-message,
+.ant-notification,
+.ant-tabs,
+.ant-card,
+.ant-list,
+.ant-pagination,
+.ant-breadcrumb,
+.ant-tag,
+.ant-badge,
+.ant-alert,
+.ant-spin,
+.ant-skeleton,
+.ant-empty,
+.ant-result,
+.ant-typography,
+[class^="ant-"],
+[class*=" ant-"] {
+  font-family: "Nunito", sans-serif !important;
+}
+
+.custom-logout-modal .ant-modal-content {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+input,
+select,
+textarea {
+  font-size: 16px !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Toast styling - ensure success toasts are green */
+.toast-success,
+[data-type="success"],
+div[class*="toast-success"],
+div[class*="success"] {
+  background-color: #22c55e !important;
+  color: #000 !important;
+}
+
+.toast-error,
+[data-type="error"],
+div[class*="toast-error"],
+div[class*="error"] {
+  background-color: #ef4444 !important;
+  color: #fff !important;
+}
+
+/* React Hot Toast specific overrides - target all possible selectors */
+div[data-sonner-toast][data-type="success"],
+div[class*="react-hot-toast"][data-type="success"],
+div[id*="react-hot-toast"][data-type="success"] {
+  background-color: #22c55e !important;
+  color: #000 !important;
+}
+
+div[data-sonner-toast][data-type="error"],
+div[class*="react-hot-toast"][data-type="error"],
+div[id*="react-hot-toast"][data-type="error"] {
+  background-color: #ef4444 !important;
+  color: #fff !important;
+}
+
+/* Target react-hot-toast by class name patterns */
+div[class*="react-hot-toast"]:has([data-type="success"]),
+div[class*="react-hot-toast"]:has(.toast-success) {
+  background-color: #22c55e !important;
+}
+
+div[class*="react-hot-toast"]:has([data-type="error"]),
+div[class*="react-hot-toast"]:has(.toast-error) {
+  background-color: #ef4444 !important;
+}
+@layer base {
+  /* Make all inputs, selects, textareas use your dark theme */
+  input,
+  select,
+ textarea {
+    @apply bg-background/80 border border-gray-600 text-[rgb(167,243,208)]/90 placeholder-gray-400;
+  }
+  /* Focus ring with your brand color */
+  input:focus,
+  select:focus,
+  textarea:focus {
+    @apply outline-none ring-2 ring-primary;
+  }
+
+  /* Ant Design Select box */
+   .ant-select-selector {
+    @apply bg-background/80 border border-gray-600 text-[rgb(167,243,208)]/90 rounded-lg;
+  }
+
+  /* Ant Design placeholder */
+  .ant-select-selection-placeholder {
+    @apply text-gray-400;
+  }
+
+  /* Ant Design dropdown menu */
+  .ant-select-dropdown {
+    @apply bg-background/90 text-[rgb(151,137,205)]/90 rounded-lg border border-gray-700;
+  }
+}
+html,
+body {
+  height: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+input,
+select,
+textarea,
+button {
+  font-size: 16px;
+}
+
+/* Bottom sheet slide-up animation */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+/* Bottom sheet slide-down animation */
+@keyframes slide-down {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-in forwards;
+}
+
+/* Payment status X animation */
+@keyframes draw-circle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw-x {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
